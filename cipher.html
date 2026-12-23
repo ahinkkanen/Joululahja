@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Salakoodin avaaja</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1a4a;color:#fff;font-family:sans-serif;text-align:center}main{width:100%;max-width:420px;padding:24px;box-sizing:border-box}input{width:100%;box-sizing:border-box;font-size:20px;padding:12px;border:0;border-radius:8px;text-align:center}output{display:block;margin-top:20px;font:bold 22px monospace;min-height:28px;overflow-wrap:anywhere}</style></head><body>
+<main><p style="font-size:32px;margin:0">&#10024; &#128302; &#10024;</p><h1 style="font-size:28px;margin:12px 0">Salakoodin avaaja</h1><p>Kirjoita salakirjoitettu teksti</p>
+<input id="i" autocomplete="off" autocapitalize="characters" spellcheck="false"><output id="o" style="user-select:all;-webkit-user-select:all"></output><button id="b" style="font-size:18px;padding:12px 24px;border:0;border-radius:8px;margin-top:16px">&#128203; Kopioi</button></main>
+<script>
+const atbash=s=>s.toUpperCase().replace(/[A-Z]/g,c=>String.fromCharCode(155-c.charCodeAt(0)));
+i.oninput=()=>o.textContent=atbash(i.value);
+b.onclick=async()=>{if(!o.textContent)return;try{await navigator.clipboard.writeText(o.textContent);b.textContent="Kopioitu \u2713"}catch(e){getSelection().selectAllChildren(o);b.textContent="Kopioi valittu teksti"}};
+i.addEventListener("input",()=>b.textContent="\uD83D\uDCCB Kopioi");
+</script></body></html>
